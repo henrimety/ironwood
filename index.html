@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ironwood — AI &amp; Cloud Consulting</title>
+<meta name="description" content="Ironwood is an independent AI and cloud consulting practice for mid-market companies. We find where AI and cloud actually pay, build the first version people use, and stay for the operations.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ironwood — AI &amp; Cloud Consulting">
+<meta property="og:description" content="AI that reaches production, and cloud that stays cheap to run. Independent consulting for mid-market companies.">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // Enables scroll reveals only when JS is running; any runtime error reveals everything.
+  document.documentElement.classList.add("js");
+  window.addEventListener("error", function () { document.documentElement.classList.remove("js"); });
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141613'/%3E%3Crect x='16' y='20' width='32' height='5' fill='%23F4F1EA'/%3E%3Crect x='24' y='30' width='24' height='5' fill='%23F4F1EA'/%3E%3Crect x='30' y='40' width='16' height='5' fill='%23F4F1EA'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="site-header" id="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Ironwood — home">
+      <svg class="brand-mark" viewBox="0 0 24 18" aria-hidden="true">
+        <rect x="1" y="1" width="22" height="3.2" rx="1.1"/>
+              <rect x="4.5" y="7.4" width="17" height="3.2" rx="1.1"/>
+              <rect x="8" y="13.8" width="12" height="3.2" rx="1.1"/>
+        </svg>
+      <span class="brand-text">Ironwood<small>AI &amp; cloud consulting</small></span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#diagnostic">Diagnostic</a>
+      <a href="#costs">Costs</a>
+      <a href="#approach">Approach</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="header-right">
+      <span class="header-clock" id="clock">— ET</span>
+      <a class="btn btn--sm header-cta" href="#diagnostic">Start diagnostic</a>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <nav aria-label="Mobile">
+    <a href="#services"><span>01</span>Services</a>
+    <a href="#diagnostic"><span>02</span>Diagnostic</a>
+    <a href="#costs"><span>03</span>Cost scenario</a>
+    <a href="#approach"><span>04</span>How we work</a>
+    <a href="#about"><span>05</span>About</a>
+    <a href="#faq"><span>06</span>Questions</a>
+  </nav>
+  <div class="mm-foot">
+    <a class="btn" href="#contact">Start a conversation</a>
+    <p>Decatur, Georgia<br>Working across the US, remote by default</p>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><span class="dot"></span> Independent practice · Decatur, GA</p>
+        <h1>AI that reaches production, <em>and</em> cloud that stays cheap to run.</h1>
+        <p class="lede reveal">Ironwood is an AI and cloud consulting practice for mid-market companies. We find where the money actually is, build a first version people use, and stay for the operations.</p>
+
+        <div class="hero-actions reveal">
+          <a class="btn" href="#diagnostic">Start the 3-minute diagnostic
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#approach">How we work</a>
+        </div>
+
+        <div class="problem reveal">
+          <p class="problem-label">What's happening right now? Pick one.</p>
+          <div class="chips" role="group" aria-label="Describe your situation">
+            <button class="chip" type="button" data-target="svc-03" data-note="AI pilots that stall before they reach users.">AI pilots keep stalling</button>
+            <button class="chip" type="button" data-target="svc-02" data-note="Cloud spend grows, but nobody can explain the curve.">Cloud spend is drifting</button>
+            <button class="chip" type="button" data-target="svc-04" data-note="Integrations held together by scripts and goodwill.">Integrations are held together with tape</button>
+          </div>
+          <p class="problem-note" id="problem-note" aria-live="polite">We'll take you straight to the work that fits.</p>
+        </div>
+
+        
+      </div>
+
+      <div class="hero-card reveal">
+        <div class="map-head">
+          <span>System map</span>
+          <span class="map-hint">Select a layer</span>
+        </div>
+        <div class="map-layers" id="map-layers" role="list"></div>
+        <div class="map-detail" id="map-detail" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="platforms">
+    <div class="wrap platforms-inner">
+      <span class="platforms-label">We work in</span>
+      <p>AWS <i></i> Azure <i></i> Terraform <i></i> Kubernetes <i></i> Python <i></i> PostgreSQL <i></i> GitHub Actions <i></i> Grafana <i></i> Nebius AI Cloud</p>
+    </div>
+  </div>
+
+  <!-- ================= SERVICES ================= -->
+  <section class="section services" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow reveal">01 — Services</p>
+          <h2 class="reveal">Five places we get into the work.</h2>
+        </div>
+        <p class="sec-aside reveal">Most engagements start with one of these and end with the next. Open any row for scope, deliverables, and what a real engagement looks like.</p>
+      </div>
+
+      <div class="svc-list reveal" id="svc-list">
+
+        <article class="svc" id="svc-01">
+          <button class="svc-head" aria-expanded="false" aria-controls="svc-01-panel">
+            <span class="svc-num">01</span>
+            <span class="svc-title">
+              <span class="svc-title-h3">AI strategy &amp; readiness</span>
+              <span class="svc-title-p">Decide where AI pays before you spend on models.</span>
+            </span>
+            <span class="svc-tags">Assessment · roadmap</span>
+            <span class="svc-toggle" aria-hidden="true"></span>
+          </button>
+          <div class="svc-panel" id="svc-01-panel">
+            <div class="svc-panel-inner">
+              <div class="svc-body">
+                <div class="svc-col">
+                  <h4>Scope</h4>
+                  <p>A short, evidence-based review of your processes, data, and current systems to find two or three AI opportunities with a real cost-to-serve and risk profile. No jargon, no generic maturity model.</p>
+                  <h4>Deliverables</h4>
+                  <ul class="checklist">
+                    <li>Opportunity shortlist, ranked by value and risk</li>
+                    <li>Cost and risk per opportunity</li>
+                    <li>Recommended first build and a 90-day plan</li>
+                  </ul>
+                </div>
+                <div class="svc-col">
+                  <h4>How it runs</h4>
+                  <p>Workshops with the people who own the work, a data and systems inventory, then a scored shortlist. The output is a decision you can act on, not a deck you file.</p>
+                  <div class="svc-meta">
+                    <span><b>Typical</b> 2–3 weeks</span>
+                    <span><b>Shape</b> Fixed fee</span>
+                  </div>
+                  <button class="text-btn" type="button" data-intake="01">Use this in my intake
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="svc" id="svc-02">
+          <button class="svc-head" aria-expanded="false" aria-controls="svc-02-panel">
+            <span class="svc-num">02</span>
+            <span class="svc-title">
+              <span class="svc-title-h3">Cloud architecture &amp; migration</span>
+              <span class="svc-title-p">Make the cloud boring, predictable, and priced correctly.</span>
+            </span>
+            <span class="svc-tags">AWS · Azure · landing zone</span>
+            <span class="svc-toggle" aria-hidden="true"></span>
+          </button>
+          <div class="svc-panel" id="svc-02-panel">
+            <div class="svc-panel-inner">
+              <div class="svc-body">
+                <div class="svc-col">
+                  <h4>Scope</h4>
+                  <p>Target architecture, landing zone, migration sequencing, and the guardrails — network, identity, backup — that keep a move from becoming a second project.</p>
+                  <h4>Deliverables</h4>
+                  <ul class="checklist">
+                    <li>Current-state and target architecture</li>
+                    <li>Migration plan in waves, each one reversible</li>
+                    <li>Landing zone, guardrails, and cutover runbook</li>
+                  </ul>
+                </div>
+                <div class="svc-col">
+                  <h4>How it runs</h4>
+                  <p>We group workloads by change risk and business value, then sequence the moves so every cutover is verifiable and has a way back.</p>
+                  <div class="svc-meta">
+                    <span><b>Typical</b> 6–16 weeks</span>
+                    <span><b>Shape</b> Phased</span>
+                  </div>
+                  <button class="text-btn" type="button" data-intake="02">Use this in my intake
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="svc" id="svc-03">
+          <button class="svc-head" aria-expanded="false" aria-controls="svc-03-panel">
+            <span class="svc-num">03</span>
+            <span class="svc-title">
+              <span class="svc-title-h3">AI application build</span>
+              <span class="svc-title-p">Build the narrow thing that works, then widen it.</span>
+            </span>
+            <span class="svc-tags">RAG · agents · evaluation</span>
+            <span class="svc-toggle" aria-hidden="true"></span>
+          </button>
+          <div class="svc-panel" id="svc-03-panel">
+            <div class="svc-panel-inner">
+              <div class="svc-body">
+                <div class="svc-col">
+                  <h4>Scope</h4>
+                  <p>A working AI feature inside a real workflow: retrieval over your documents, an assistant over your data, or an agent with defined permissions and a human approval step.</p>
+                  <h4>Deliverables</h4>
+                  <ul class="checklist">
+                    <li>Working application in your environment</li>
+                    <li>Evaluation set with results on real examples</li>
+                    <li>Deployment, rollback, and handover to your team</li>
+                  </ul>
+                </div>
+                <div class="svc-col">
+                  <h4>How it runs</h4>
+                  <p>We define the task and its failure modes first, build the smallest end-to-end version, and test it against real cases before it touches a customer.</p>
+                  <div class="svc-meta">
+                    <span><b>Typical</b> 4–10 weeks per release</span>
+                    <span><b>Shape</b> Capped build</span>
+                  </div>
+                  <button class="text-btn" type="button" data-intake="03">Use this in my intake
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="svc" id="svc-04">
+          <button class="svc-head" aria-expanded="false" aria-controls="svc-04-panel">
+            <span class="svc-num">04</span>
+            <span class="svc-title">
+              <span class="svc-title-h3">Data &amp; integration modernization</span>
+              <span class="svc-title-p">Untie the systems held together by scripts.</span>
+            </span>
+            <span class="svc-tags">APIs · data flow · contracts</span>
+            <span class="svc-toggle" aria-hidden="true"></span>
+          </button>
+          <div class="svc-panel" id="svc-04-panel">
+            <div class="svc-panel-inner">
+              <div class="svc-body">
+                <div class="svc-col">
+                  <h4>Scope</h4>
+                  <p>The integration layer, data flow mapping, and the cleanup that makes both cloud and AI possible without a six-month rewrite.</p>
+                  <h4>Deliverables</h4>
+                  <ul class="checklist">
+                    <li>Data-flow map and integration inventory</li>
+                    <li>Target patterns for the fragile paths</li>
+                    <li>Remediated integrations with tests</li>
+                  </ul>
+                </div>
+                <div class="svc-col">
+                  <h4>How it runs</h4>
+                  <p>We map how data actually moves today, separate the irreplaceable from the accidental, and replace one path at a time with a contract and a test.</p>
+                  <div class="svc-meta">
+                    <span><b>Typical</b> 4–12 weeks</span>
+                    <span><b>Shape</b> By workstream</span>
+                  </div>
+                  <button class="text-btn" type="button" data-intake="04">Use this in my intake
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="svc" id="svc-05">
+          <button class="svc-head" aria-expanded="false" aria-controls="svc-05-panel">
+            <span class="svc-num">05</span>
+            <span class="svc-title">
+              <span class="svc-title-h3">Managed cloud &amp; AI operations</span>
+              <span class="svc-title-p">Keep it running, monitored, and in budget after launch.</span>
+            </span>
+            <span class="svc-tags">Observability · FinOps · on-call</span>
+            <span class="svc-toggle" aria-hidden="true"></span>
+          </button>
+          <div class="svc-panel" id="svc-05-panel">
+            <div class="svc-panel-inner">
+              <div class="svc-body">
+                <div class="svc-col">
+                  <h4>Scope</h4>
+                  <p>Observability, cost control, security hygiene, and a clear owner for systems we help build — for as long as you want them running.</p>
+                  <h4>Deliverables</h4>
+                  <ul class="checklist">
+                    <li>Monitoring and alerting with a real escalation path</li>
+                    <li>Monthly cost and reliability review</li>
+                    <li>Runbooks for what breaks, and the quarterly review</li>
+                  </ul>
+                </div>
+                <div class="svc-col">
+                  <h4>How it runs</h4>
+                  <p>A defined scope, alerts that reach a human, and a monthly review of what the system is costing and where it is fragile.</p>
+                  <div class="svc-meta">
+                    <span><b>Typical</b> Monthly retainer</span>
+                    <span><b>Shape</b> Month to month</span>
+                  </div>
+                  <button class="text-btn" type="button" data-intake="05">Use this in my intake
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DIAGNOSTIC ================= -->
+  <section class="section diagnostic" id="diagnostic">
+    <div class="wrap diag-grid">
+      <div class="diag-copy">
+        <p class="eyebrow eyebrow--light reveal">02 — Diagnostic · 8 questions</p>
+        <h2 class="reveal">Where would you start?</h2>
+        <p class="reveal">Answer as the person who would live with the result, not the one who buys the tool. There are no wrong answers — the point is to see which layer is holding you back.</p>
+        <ul class="diag-facts reveal">
+          <li>Runs entirely in your browser</li>
+          <li>No account, no email required to answer</li>
+          <li>You can email the result to yourself</li>
+        </ul>
+        <p class="diag-note reveal">The output is a self-assessment, not an audit. It tells you where to look first; it does not replace a review of your actual systems.</p>
+      </div>
+
+      <div class="diag-card reveal">
+        <div class="diag-state" id="diag-intro">
+          <h3>Find your starting point</h3>
+          <p>Eight questions across data, architecture, operations, and governance — about three minutes. Your answers stay on this device.</p>
+          <button class="btn" type="button" id="diag-start">Begin the diagnostic</button>
+          <p class="diag-fine" id="diag-saved" hidden></p>
+        </div>
+
+        <div class="diag-state" id="diag-quiz" hidden>
+          <div class="quiz-top">
+            <span id="diag-count">Question 1 of 8</span>
+            <span id="diag-dim">Data &amp; foundations</span>
+          </div>
+          <div class="quiz-progress"><span id="diag-bar"></span></div>
+          <div class="quiz-body">
+            <p class="quiz-q" id="diag-question"></p>
+            <div class="quiz-options" id="diag-options" role="radiogroup" aria-label="Answer"></div>
+          </div>
+          <div class="quiz-nav">
+            <button class="btn btn--ghost btn--sm" type="button" id="diag-back" disabled>Back</button>
+            <button class="btn btn--sm" type="button" id="diag-next" disabled>Next</button>
+          </div>
+        </div>
+
+        <div class="diag-state" id="diag-result" hidden>
+          <p class="quiz-top"><span id="result-band-label">Your result</span><span id="result-score-label"></span></p>
+          <div class="result-score">
+            <span id="result-score">0</span><span class="result-of">/ 100</span>
+          </div>
+          <p class="result-band" id="result-band">Foundations</p>
+          <p class="result-blurb" id="result-blurb"></p>
+
+          <div class="result-dims" id="result-dims"></div>
+
+          <div class="result-next">
+            <h4>Start with</h4>
+            <ol id="result-next-list"></ol>
+          </div>
+
+          <div class="result-actions">
+            <button class="btn btn--sm" type="button" id="result-email">Email this result</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="result-discuss">Discuss this result</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="result-again">Run it again</button>
+          </div>
+          <p class="diag-fine">Self-assessment only. Not an audit and not a guarantee of outcomes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COSTS ================= -->
+  <section class="section costs" id="costs">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow reveal">03 — Cost scenario</p>
+          <h2 class="reveal">Turn a vague cloud bill into a number you can defend.</h2>
+        </div>
+        <p class="sec-aside reveal">A working model, not a quote. Move the inputs and see how the arithmetic responds — then take the assumptions to your own billing data.</p>
+      </div>
+
+      <div class="calc reveal">
+        <div class="calc-inputs">
+          <div class="field">
+            <div class="field-head"><label for="c-workloads">Workloads in scope</label><output id="c-workloads-out" for="c-workloads"></output></div>
+            <input type="range" id="c-workloads" min="10" max="500" step="10" value="120">
+            <p class="field-hint">Applications or services you'd count as one unit of work.</p>
+          </div>
+          <div class="field">
+            <div class="field-head"><label for="c-idle">Idle or unused share</label><output id="c-idle-out" for="c-idle"></output></div>
+            <input type="range" id="c-idle" min="0" max="60" step="1" value="22">
+            <p class="field-hint">Resources running at low or no use — the usual first place to look.</p>
+          </div>
+          <div class="field">
+            <div class="field-head"><label for="c-region">Single-region concentration</label><output id="c-region-out" for="c-region"></output></div>
+            <input type="range" id="c-region" min="0" max="100" step="1" value="70">
+            <p class="field-hint">How much of your footprint sits in one region.</p>
+          </div>
+          <div class="field">
+            <div class="field-head"><label for="c-ai">AI spend per month</label><output id="c-ai-out" for="c-ai"></output></div>
+            <input type="range" id="c-ai" min="0" max="100000" step="500" value="12000">
+            <p class="field-hint">What you already spend on models, APIs, and inference.</p>
+          </div>
+
+          <div class="calc-actions">
+            <button class="btn btn--sm" type="button" id="copy-cost">Copy summary</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="email-cost">Email this scenario</button>
+          </div>
+        </div>
+
+        <div class="calc-results">
+          <div class="calc-row"><span>Indicative run-rate</span><strong id="o-runrate">$0</strong></div>
+          <div class="calc-row"><span>AI spend</span><strong id="o-ai">$0</strong></div>
+          <div class="calc-row calc-row--total"><span>Indicative total</span><strong id="o-total">$0</strong></div>
+          <div class="calc-headroom">
+            <span>Indicative headroom</span>
+            <strong id="o-headroom">$0</strong>
+            <small id="o-headroom-pct"></small>
+          </div>
+          <div class="calc-break" id="calc-break"></div>
+          <p class="calc-note">Illustrative arithmetic based on the assumptions below — not a quote, and not a prediction of your bill.</p>
+          <details class="calc-details">
+            <summary>How this is calculated</summary>
+            <dl>
+              <div><dt>Run-rate</dt><dd>Workloads × $380 per month, a typical mid-market blended figure for compute, storage, and the networking around them.</dd></div>
+              <div><dt>Idle waste</dt><dd>Run-rate × idle share.</dd></div>
+              <div><dt>Region premium</dt><dd>Run-rate × 10% × single-region concentration. Architecting for resilience and density is worth real money, but it is not automatic.</dd></div>
+              <div><dt>AI optimization</dt><dd>AI spend × 20%, reflecting prompt, caching, and model-routing gains that are usually available before a new project.</dd></div>
+            </dl>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= APPROACH ================= -->
+  <section class="section approach" id="approach">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow reveal">04 — Approach</p>
+          <h2 class="reveal">A short loop, not a long transformation.</h2>
+        </div>
+        <p class="sec-aside reveal">If the work can't be shown to the people who use it within two weeks, the scope changes before more money is spent.</p>
+      </div>
+
+      <ol class="steps reveal">
+        <li>
+          <span class="step-num">01</span>
+          <h3>Listen</h3>
+          <p>Two sessions with the people who do the work. We come with questions, not a pitch, and we write down what we hear.</p>
+        </li>
+        <li>
+          <span class="step-num">02</span>
+          <h3>Scope</h3>
+          <p>A written scope: the problem, the boundary, what success measures, and what we are deliberately not doing.</p>
+        </li>
+        <li>
+          <span class="step-num">03</span>
+          <h3>Build</h3>
+          <p>Small releases, demoed to the users, with a working rollback. Nothing moves to production that can't be turned off.</p>
+        </li>
+        <li>
+          <span class="step-num">04</span>
+          <h3>Handover</h3>
+          <p>Documentation, training, and a named owner on your side. We stay for operations only if you ask us to.</p>
+        </li>
+      </ol>
+
+      <div class="shapes">
+        <article class="shape">
+          <div class="shape-head"><span>Diagnostic</span><span class="shape-time">2–3 weeks</span></div>
+          <h3>A decision, not a proposal.</h3>
+          <p>A short review, a ranked set of opportunities, and a scoped first build.</p>
+          <p class="shape-meta">Fixed fee, agreed before it starts</p>
+        </article>
+        <article class="shape">
+          <div class="shape-head"><span>Build</span><span class="shape-time">6–12 weeks</span></div>
+          <h3>A working release.</h3>
+          <p>A narrow capability delivered inside your environment, with evaluation and a rollback plan.</p>
+          <p class="shape-meta">Capped at a scope agreed up front</p>
+        </article>
+        <article class="shape">
+          <div class="shape-head"><span>Operate</span><span class="shape-time">Monthly</span></div>
+          <h3>It keeps running.</h3>
+          <p>Monitoring, cost and reliability review, runbooks, and a named point of contact.</p>
+          <p class="shape-meta">Month to month</p>
+        </article>
+      </div>
+      <p class="approach-note reveal">We don't do open-ended staff augmentation. If the work doesn't have a definition of done, it isn't a fit — and we'll say so early.</p>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="section about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-mark reveal" aria-hidden="true">
+        <span class="mark-kicker">The principal</span>
+        <span class="mark-h">H</span>
+        <span class="mark-meta">Henry Emetulu<br>Decatur, Georgia<br>Sr. Technical Host Integration Engineer</span>
+      </div>
+      <div class="about-copy">
+        <p class="eyebrow reveal">05 — The principal</p>
+        <h2 class="reveal">Integration by trade. AI and cloud by extension.</h2>
+        <div class="about-text">
+          <p class="reveal">I'm Henry Emetulu, a senior technical host integration engineer at TouchNet, where I work on the unglamorous half of enterprise software: the systems that have to talk to each other, reliably, for years.</p>
+          <p class="reveal">Since 2021 I've been building and integrating on AWS and Azure, and more recently on Nebius AI Cloud. The through-line is the same one I started with — one authoritative answer, a contract that doesn't change under you, and logs that tell you what actually happened.</p>
+          <p class="reveal">AI work fails for those same reasons, and usually for those same ones. So the practice is built narrow: a small number of problems, solved properly, with the operational cost of the solution included in the conversation.</p>
+        </div>
+        <div class="about-facts reveal">
+          <div><span>Based in</span><p>Decatur, Georgia</p></div>
+          <div><span>Works with</span><p>Teams across the US, remote by default</p></div>
+          <div><span>Currently</span><p>Sr. Technical Host Integration Engineer, TouchNet (since 2021)</p></div>
+        </div>
+        <div class="certs reveal">
+          <p class="certs-label">Certifications &amp; platforms</p>
+          <ul>
+            <li>AWS Certified Solutions Architect</li>
+            <li>Cisco CCNA</li>
+            <li>CyberArk</li>
+            <li>Nebius AI Cloud Ops</li>
+            <li>Nebius Token Factory</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section faq" id="faq">
+    <div class="wrap faq-grid">
+      <div class="faq-intro">
+        <p class="eyebrow reveal">06 — Questions</p>
+        <h2 class="reveal">The things people ask first.</h2>
+        <p class="reveal">Still unclear whether this fits? The diagnostic is the fastest way to find out, and it takes about three minutes.</p>
+        <a class="btn btn--ghost" href="#diagnostic">Open the diagnostic</a>
+      </div>
+
+      <div class="faq-list reveal" id="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a1">
+            <span>Do you work with our existing cloud?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="faq-a1"><div class="faq-a-inner"><p>Yes — AWS, Azure, or both. We start from the account structure, the billing data, and the way the team actually works, not from a greenfield diagram.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a2">
+            <span>Strategy only, or hands-on?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="faq-a2"><div class="faq-a-inner"><p>Both, but the default is hands-on. Strategy work is short and ends in a build with a scope, not a slide deck that lives in a shared drive.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a3">
+            <span>How do you start?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="faq-a3"><div class="faq-a-inner"><p>With the diagnostic, or a short call if you already know the problem. Either way you leave with a scope in writing and a clear next step.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a4">
+            <span>What about security and compliance?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="faq-a4"><div class="faq-a-inner"><p>Treated as design constraints from the first session: identity, network, data handling, and logging. If you work to a framework — SOC 2, HIPAA, PCI — we build to it and say plainly where we can't.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a5">
+            <span>Remote or on-site?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="faq-a5"><div class="faq-a-inner"><p>Remote by default, with on-site time by arrangement for kickoffs, cutovers, and anything that needs a room.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a6">
+            <span>How do you price?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="faq-a6"><div class="faq-a-inner"><p>Fixed-fee diagnostics, capped builds, and a monthly operating retainer. We quote after we understand the scope, so the number is tied to work rather than hours.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a7">
+            <span>What doesn't fit?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="faq-a7"><div class="faq-a-inner"><p>Open-ended staff augmentation, work without a defined outcome, and anything that would require bypassing your security or compliance review. Better to know that on the first call.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="section contact" id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-intro">
+        <p class="eyebrow reveal">07 — Contact</p>
+        <h2 class="reveal">Tell me what's breaking.</h2>
+        <p class="reveal">A paragraph is enough. If you can, include the system, the people affected, and what you've already tried.</p>
+        <div class="contact-lines reveal">
+          <div><span>Email</span><a href="mailto:henrimetty@yahoo.com">henrimetty@yahoo.com</a></div>
+          <div><span>Phone</span><a href="tel:+14049893336">(404) 989-3336</a></div>
+          <div><span>Based in</span><p>Decatur, Georgia</p></div>
+          <div><span>Hours</span><p>Monday–Friday, 9:00–17:00 ET</p></div>
+        </div>
+        <p class="contact-fine reveal">I read every inquiry myself. If it isn't a fit, I'll tell you and point you somewhere useful.</p>
+      </div>
+
+      <div class="contact-card reveal">
+        <form id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="f-name">Name <span aria-hidden="true">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+              <p class="field-err" id="f-name-err" data-err></p>
+            </div>
+            <div class="field">
+              <label for="f-email">Work email <span aria-hidden="true">*</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-err">
+              <p class="field-err" id="f-email-err" data-err></p>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="f-company">Company</label>
+              <input id="f-company" name="company" type="text" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="f-service">What's the work?</label>
+              <select id="f-service" name="service">
+                <option value="">Select one…</option>
+                <option value="AI strategy & readiness">AI strategy &amp; readiness</option>
+                <option value="Cloud architecture & migration">Cloud architecture &amp; migration</option>
+                <option value="AI application build">AI application build</option>
+                <option value="Data & integration modernization">Data &amp; integration modernization</option>
+                <option value="Managed cloud & AI operations">Managed cloud &amp; AI operations</option>
+                <option value="Not sure yet">Not sure yet</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="f-timeline">Timing</label>
+              <select id="f-timeline" name="timeline">
+                <option>As soon as possible</option>
+                <option>1–3 months</option>
+                <option>Exploring</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-budget">Budget range</label>
+              <select id="f-budget" name="budget">
+                <option>Under $25k</option>
+                <option>$25k–$75k</option>
+                <option>$75k–$150k</option>
+                <option>$150k+</option>
+                <option>Prefer to discuss</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-message">What's going on <span aria-hidden="true">*</span></label>
+            <textarea id="f-message" name="message" rows="5" required aria-describedby="f-message-err" placeholder="The system, the people affected, what you've tried…"></textarea>
+            <p class="field-err" id="f-message-err" data-err></p>
+          </div>
+          <button class="btn btn--block" type="submit">Prepare my message
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
+          </button>
+          <p class="form-fine">This form doesn't send anything on its own — it opens your mail app with the details ready to send.</p>
+        </form>
+
+        <div class="form-success" id="form-success" hidden>
+          <div class="success-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>
+          </div>
+          <h3>Your message is ready</h3>
+          <p>Everything is filled in below. Open your email app and send it — that's the only step that leaves this page.</p>
+          <div class="success-summary" id="success-summary"></div>
+          <div class="success-actions">
+            <button class="btn btn--sm" type="button" id="open-email">Open email app</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy summary</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="edit-form">Edit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand--light" href="#top" aria-label="Ironwood — back to top">
+        <svg class="brand-mark" viewBox="0 0 24 18" aria-hidden="true">
+        <rect x="1" y="1" width="22" height="3.2" rx="1.1"/>
+                <rect x="4.5" y="7.4" width="17" height="3.2" rx="1.1"/>
+                <rect x="8" y="13.8" width="12" height="3.2" rx="1.1"/>
+        </svg>
+        <span class="brand-text">Ironwood<small>AI &amp; cloud consulting</small></span>
+      </a>
+      <p>Independent AI and cloud consulting for mid-market companies. Decatur, Georgia.</p>
+    </div>
+    <div class="footer-col">
+      <p>Services</p>
+      <a href="#services">AI strategy &amp; readiness</a>
+      <a href="#services">Cloud architecture &amp; migration</a>
+      <a href="#services">AI application build</a>
+      <a href="#services">Data &amp; integration modernization</a>
+      <a href="#services">Managed cloud &amp; AI operations</a>
+    </div>
+    <div class="footer-col">
+      <p>Practice</p>
+      <a href="#diagnostic">Diagnostic</a>
+      <a href="#costs">Cost scenario</a>
+      <a href="#approach">How we work</a>
+      <a href="#about">About</a>
+      <a href="#faq">Questions</a>
+    </div>
+    <div class="footer-col">
+      <p>Contact</p>
+      <a href="mailto:henrimetty@yahoo.com">henrimetty@yahoo.com</a>
+      <a href="tel:+14049893336">(404) 989-3336</a>
+      <p class="footer-note">Decatur, Georgia<br>Mon–Fri, 9:00–17:00 ET</p>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <span>© <span id="year">2026</span> Ironwood. All rights reserved.</span>
+    <span>Independent practice. Not affiliated with TouchNet or any client.</span>
+  </div>
+</footer>
+
+<!-- ================= CHAT ================= -->
+<button class="chat-fab" id="chat-fab" aria-label="Open assistant" aria-expanded="false" aria-controls="chat-panel">
+  <svg class="ic-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 015.5 4h13A1.5 1.5 0 0120 5.5v8.2a1.5 1.5 0 01-1.5 1.5H9l-4.4 3.1v-3.1A1.5 1.5 0 014 13.7v-8.2z"/></svg>
+  <svg class="ic-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  <span class="chat-fab-dot" id="chat-dot" hidden></span>
+</button>
+
+<div class="chat-panel" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title" aria-hidden="true">
+  <header class="chat-head">
+    <div class="chat-id">
+      <span class="chat-avatar" aria-hidden="true">I</span>
+      <div>
+        <h2 id="chat-title">Ironwood assistant</h2>
+        <p>Guided assistant · no account needed</p>
+      </div>
+    </div>
+    <button class="icon-btn" id="chat-close" aria-label="Close assistant">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </header>
+  <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions"></div>
+  <form class="chat-bar" id="chat-form">
+    <label class="sr-only" for="chat-input">Message the assistant</label>
+    <input id="chat-input" type="text" placeholder="Ask about services, process, or pricing…" autocomplete="off">
+    <button type="submit" aria-label="Send message">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
+    </button>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
