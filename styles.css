@@ -838,6 +838,7 @@ p { text-wrap: pretty; }
   white-space: nowrap;
 }
 .field-hint { font-size: 11px; line-height: 1.5; color: var(--muted); margin-top: 7px; }
+.scale { display: flex; justify-content: space-between; gap: 12px; margin-top: 3px; font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .04em; color: var(--muted); }
 
 input[type="range"] {
   -webkit-appearance: none;
